@@ -6,7 +6,9 @@ export async function apiGet(path) {
     return await res.json();
 }
 
+
 export const getOrders = () => apiGet("/order/");
 export const getServices = () => apiGet("/service/");
 export const getTransports = () => apiGet("/transport/");
 export const getUsers = () => apiGet("/users/");
+

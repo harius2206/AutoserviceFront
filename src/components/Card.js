@@ -85,6 +85,7 @@ export default function Card({ title, data }) {
         );
     };
 
+
     return (
         <CardWrapper>
             {title && <Title>{title}</Title>}
