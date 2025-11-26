@@ -28,7 +28,6 @@ const FieldTitle = styled.div`
 export default function Card({ title, data }) {
     if (!data) return <CardWrapper>Немає даних</CardWrapper>;
 
-    // Повністю видаляємо всі id з обʼєкта
     const filterIds = (obj) => {
         if (obj === null || obj === undefined) return obj;
 
@@ -39,12 +38,12 @@ export default function Card({ title, data }) {
         if (typeof obj === "object") {
             return Object.fromEntries(
                 Object.entries(obj)
-                    .filter(([key]) => key !== "id") // ❗ id не показуємо
+                    .filter(([key]) => key !== "id")
                     .map(([key, value]) => [key, filterIds(value)])
             );
         }
 
-        return obj; // примітив
+        return obj;
     };
 
     const cleanData = filterIds(data);

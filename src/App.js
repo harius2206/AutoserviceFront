@@ -11,7 +11,6 @@ function App() {
         <Routes>
           <Route path="/" element={<Home />} />
 
-          {/* універсальна сторінка */}
           <Route path="/view/:type" element={<DataView />} />
 
           <Route path="/admin" element={<AdminPanel />} />
