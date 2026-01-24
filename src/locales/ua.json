@@ -1,0 +1,25 @@
+{
+  "translation": {
+    "header_title": "ПО \"Автосервіс\" Інформація про автомобільний сервіс",
+    "nav_about": "Про сайт",
+    "nav_admin": "Адмін панель",
+    "home_title": "Перегляд даних",
+    "btn_cars": "Автомобілі",
+    "btn_owners": "Власники",
+    "btn_services": "Послуги",
+    "btn_orders": "Замовлення",
+    "titles": {
+      "cars": "Автомобілі",
+      "owners": "Власники",
+      "services": "Послуги",
+      "orders": "Замовлення"
+    },
+    "filters": {
+      "all": "Всі"
+    },
+    "loading": "Завантаження...",
+    "no_data": "Немає даних",
+    "card_no_data": "Немає даних",
+    "item_number": "№"
+  }
+}

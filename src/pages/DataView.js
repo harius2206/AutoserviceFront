@@ -2,11 +2,13 @@ import {useParams} from "react-router-dom";
 import {useEffect, useState} from "react";
 import {getOrders, getServices, getTransports, getUsers} from "../api/api";
 import Card from "../components/Card";
+import { useTranslation } from "react-i18next"; // Імпорт
 
 import CarFilters from "../components/Filters/CarFilters";
 import ServiceFilters from "../components/Filters/ServiceFilters";
 
 function DataView() {
+    const { t } = useTranslation(); // Хук
     const {type} = useParams();
 
     const [data, setData] = useState([]);
@@ -16,12 +18,11 @@ function DataView() {
     const [activeFilter, setActiveFilter] = useState(null);
     const [loading, setLoading] = useState(true);
 
-    const titles = {
-        cars: "Автомобілі",
-        owners: "Власники",
-        services: "Послуги",
-        orders: "Замовлення",
-    };
+    // Використовуємо ключі з JSON файлів
+    const titleKey = `titles.${type}`;
+
+    // Отримуємо заголовок через t()
+    const title = t(titleKey);
 
     const fetchMap = {
         cars: getTransports,
@@ -30,7 +31,6 @@ function DataView() {
         orders: getOrders,
     };
 
-    const title = titles[type];
     const fetcher = fetchMap[type];
 
     const priceRanges = [
@@ -47,7 +47,6 @@ function DataView() {
         try {
             let res;
 
-            // Фільтр транспорту
             if (type === "cars" && filter) {
                 res = await fetch(`http://127.0.0.1:8000/transport/?brand=${filter}`)
                     .then(r => r.json());
@@ -104,14 +103,14 @@ function DataView() {
                     }}
                 />
             )}
-            {loading && <h3 style={{textAlign: "center"}}>Завантаження...</h3>}
+            {loading && <h3 style={{textAlign: "center"}}>{t('loading')}</h3>}
             {!loading && data.length === 0 && (
-                <p style={{textAlign: "center"}}>Немає даних</p>
+                <p style={{textAlign: "center"}}>{t('no_data')}</p>
             )}
             {data.map((item) => (
                 <Card
                     key={item.id}
-                    title={`${title} №${item.id}`}
+                    title={`${title} ${t('item_number')}${item.id}`}
                     data={item}
                 />
             ))}

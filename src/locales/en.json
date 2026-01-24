@@ -1,0 +1,25 @@
+{
+  "translation": {
+    "header_title": "Software \"AutoService\" Service Information",
+    "nav_about": "About",
+    "nav_admin": "Admin Panel",
+    "home_title": "View Data",
+    "btn_cars": "Cars",
+    "btn_owners": "Owners",
+    "btn_services": "Services",
+    "btn_orders": "Orders",
+    "titles": {
+      "cars": "Cars",
+      "owners": "Owners",
+      "services": "Services",
+      "orders": "Orders"
+    },
+    "filters": {
+      "all": "All"
+    },
+    "loading": "Loading...",
+    "no_data": "No data found",
+    "card_no_data": "No data",
+    "item_number": "#"
+  }
+}

@@ -1,6 +1,7 @@
 import styled from "styled-components";
 import { Link } from "react-router-dom";
-
+import { useTranslation } from "react-i18next"; // Імпорт хука
+import LanguageSwitcher from "./LanguageSwitcher"; // Імпорт перемикача
 
 const HeaderContainer = styled.header`
   background: black;
@@ -14,6 +15,7 @@ const HeaderContainer = styled.header`
 const Nav = styled.nav`
   display: flex;
   gap: 20px;
+  align-items: center;
 
   a {
     color: white;
@@ -28,15 +30,17 @@ const Nav = styled.nav`
 `;
 
 function Header() {
+    const { t } = useTranslation(); // Використання хука
+
     return (
         <HeaderContainer>
-            <div>ПО "Автосервіс" Інформація про автомобільний сервіс</div>
+            <div>{t('header_title')}</div>
 
             <Nav>
-                <Link to="/">Про сайт</Link>
-                <Link to="http://127.0.0.1:8000/admin/">Адмін панель</Link>
+                <Link to="/">{t('nav_about')}</Link>
+                <Link to="http://127.0.0.1:8000/admin/">{t('nav_admin')}</Link>
                 <Link to="http://127.0.0.1:8000/api/schema/swagger-ui/#/">Swagger</Link>
-
+                <LanguageSwitcher /> {/* Додаємо перемикач */}
             </Nav>
         </HeaderContainer>
     );

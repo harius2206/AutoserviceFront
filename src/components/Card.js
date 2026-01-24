@@ -1,5 +1,6 @@
 import React from "react";
 import styled from "styled-components";
+import { useTranslation } from "react-i18next";
 
 const CardWrapper = styled.div`
     border: 1px solid #ccc;
@@ -21,12 +22,14 @@ const Field = styled.div`
 `;
 
 const FieldTitle = styled.div`
-  font-weight: bold;
-  margin-bottom: 3px;
+    font-weight: bold;
+    margin-bottom: 3px;
 `;
 
 export default function Card({ title, data }) {
-    if (!data) return <CardWrapper>Немає даних</CardWrapper>;
+    const { t } = useTranslation();
+
+    if (!data) return <CardWrapper>{t('card_no_data')}</CardWrapper>;
 
     const filterIds = (obj) => {
         if (obj === null || obj === undefined) return obj;
